@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti</title>
+  <style>
+    *{
+      font-family: 'Century Gothic', sans-serif;
+    }
+
+    /* Estilos previos... */
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: black; }
+    }
+
+    body {
+      margin: 0; /* Elimina el margen predeterminado del cuerpo del documento */
+      padding: 0; /* Elimina el relleno predeterminado del cuerpo del documento */
+
+    }
+
+    .carta-container {
+      max-width: auto;
+      margin: 5px auto;
+      padding: 5px;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      border-radius: 10px;
+      filter: blur(-10px);
+    }
+
+    .carta-header {
+      background-color: #7C0087;
+      color: #ffffff;
+      padding: 5px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .carta-body {
+      padding: 12px;
+      text-align: justify;
+      white-space: pre-line; /* Mantiene los saltos de línea y espacios */
+      line-height: 1; /* Espaciado entre líneas */
+      animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+      position: relative; /* Necesario para posicionar la capa interna */
+      z-index: 1; /* Asegura que el texto quede arriba */
+    }
+
+    .carta-body::before {
+      content: "";
+      position: absolute;
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      bottom: 0;
+      background-image: url('https://gallerypng.com/wp-content/uploads/2024/08/kuromi-png-transparent-image.png');
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+      filter: blur(3px) brightness(0.8); /* El blur se aplica solo a la imagen, 0.8 = 80% del brillo original */
+      opacity: 0.6; /* Transparencia extra */
+      z-index: -1; /* Mantiene la imagen detrás del texto */
+    }
+
+    .carta-footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #7C0087;
+      color: #ffffff;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+
+    #contenedor {
+      text-align: center;     /* Centra el texto horizontalmente */
+      /*margin-top: 50px;        Espacio desde arriba */
+      white-space: pre-line;  /* Respeta el \n como salto de línea */
+    }
+
+    div #asunto{
+      font-weight: 600;
+    }
+
+    #asunto, #carta-content{
+      margin-top: -1.85em;
+    }
+
+    th, td{
+      border: ;
+    }
+
+    .title{
+      padding: 20px 0;
+    }
+
+    .centrar{
+      padding: 0 280px;
+    }
+
+    .flotar{
+      padding: 0 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="carta-container">
+    <div class="carta-header">
+      <center>
+        <table>
+          <tbody>
+            <tr>
+              <td class="title"><h1>Algo inexplicable</h1></td>
+              <td class="" title="Carta Virtual"><h3></h3></td>
+              <td class="flotar"><h5>Lunes 4 de septiembre 2025, 23:59</h5></td>
+            </tr>
+          </tbody>
+        </table>
+      </center>
+    </div>
+    <div class="carta-body" id="carta-content">
+      <h3 id="asunto">
+        <!-- El contenido de la carta se llenará con JavaScript -->
+      </h3>
+      <!-- El contenido de la carta se llenará con JavaScript -->
+    </div>
+    <div id="carta-content">
+      <p id="contenedor"></p>
+    </div>
+    <div class="carta-footer">
+      <p>© 2025 Edward. Todos los derechos reservados.</p>
+    </div>
+  </div>
+
+  <script>
+    const asunto = 'Asunto: Incomprensible';
+
+    const texto = 'Hola, ¿Cómo estás? ¿Seré inoportuno para decirte a veces te vienes a mi cabeza y no sales de ahí?\n \nYo no te escribo para desestabilizar tu felicidad y mucho menos para decirte que quiero tenerte de vuelta conmigo, solo que no sé ser ex, tengo tus fotos en mi galería, y cada una de ellas cuenta una historia, historia que realmente cobra vida al rememorar cada momento...\n \nCréeme que por más que yo haya decidido no hablarte, no querer saber más de ti, y no querer tener ningún indicio de conocimiento sobre ti, mi mente te trae como si del ayer se tratara... Sé que estás bien, ocupadita y muy enfocada en tus cosas ya que eso lo haces saber en tus redes, redes que no frecuento desde hace ya tiempo (desde el último día en que te vi en la defensa y fuimos a comer a Andinos)...\n \nY la verdad no sé ser ex, porque a mi primer ex le hablé (ex de solo un mes), y no porque me sintiera solo, sino porque realmente quería compartir el último tiempito que me quedaba para ser en Neiva, y habiendo hecho eso, hice lo que contigo hice, no volverle a joder la vida en absoluto... Sé que aunque yo no tengo nada que ver en tu vida, no se pueden deshacer las cosas que se vivieron...\n \nPuedo decirte a ciencia cierta que de verdad me gusta que estés siendo feliz y podría ser cruel, pero de verdacitas, no la quiero en mi vida, que quizá más adelante podamos compartir un tiempo y eso, pero no quisiera tener ese contacto emocional tan vívido como lo tuve contigo en un tiempo atrás... ¿Por qué? La respuesta es clara, no puedo volver a ser con quien ya fui, y siendo tú la primera en todo, literal todo, no puedo permitirme contigo volver a enamorarme, y es justamente lo que te aconsejo que hagas...\n \nSí, yo soy una chimba en cuanto a personalidad, carisma y demás, pero no puedo sacar mis emociones conforme lo fue contigo nuevamente, tu no eres la misma y yo no soy el mismo...\n \nPero esto no es para decirte qué hacer y qué no, solo te comento... Deseo de todo corazón que seas más feliz y te desarrolles como profesional, como un día me dijiste... Hubiera sido un placer completo haber seguido contigo ese camino que nos planteamos un día pero en realidad, las cosas nunca son como uno se las imagina, solo suceden según son en la vida de cada persona...\n \nY así como te dije un día, yo me tomo mi tiempo, y decido cuando ser y con quién ser, por ahora al igual que tú, me decidí por enfocarme en lo mío, respetando criterios y siendo como no pude ser y guardando al que fui... Sara, tu estás allá en el único lugar que no permito que nadie toque, el único lugar que destapo y limpio cada que mi mente te hace llegar en las noches y parte de tiempo en mi trabajo...\n \n';
+    const mensaje = "¿Seré inoportuno para decirte a veces te extraño y sin querer le cuento a Dios que no te he podido borrar de mi mente?";
+
+    let i = 0;
+    let j = 0;
+    const velocidad = 0; // Velocidad en milisegundos
+    const cartaContent = document.getElementById('carta-content');
+    const asuntoContent = document.getElementById('asunto');
+    const contenedor = document.getElementById('contenedor');
+    
+
+    function maquinaDeEscribir(content, text, index, callback) {
+      if (index < text.length) {
+        content.innerHTML += text.charAt(index) === '\n' ? '<br>' : text.charAt(index);
+        setTimeout(() => maquinaDeEscribir(content, text, index + 1, callback), velocidad);
+      } else if (callback) {
+        callback();
+      }
+    }
+
+    // Primero escribe el asunto
+    maquinaDeEscribir(asuntoContent, asunto, i, () => {
+      // Luego el texto principal
+      maquinaDeEscribir(cartaContent, texto, j, () => {
+        // Finalmente la frase final centrada
+        contenedor.style.textAlign = 'center';
+          maquinaDeEscribir(contenedor, mensaje, 0);
+      });
+    });
+  </script>
+</body>
+</html>
