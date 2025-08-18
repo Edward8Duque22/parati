@@ -108,6 +108,93 @@
     .flotar{
       padding: 0 30px;
     }
+    /* Fondo del modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(3px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Caja del modal */
+    .modal {
+      background: #000;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 900px; /* Máximo tamaño en pantallas grandes */
+      aspect-ratio: 16 / 9; /* Mantiene proporción del video */
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      transform: scale(0.8);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Botón cerrar */
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #fff;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      z-index: 10;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 0, 0, 0.7);
+    }
+
+    /* Video embebido responsive */
+    .modal iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Botón abrir */
+    .open-btn {
+      padding: 12px 20px;
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+    }
+
+    .open-btn:hover {
+      background: #be123c;
+    }
   </style>
 </head>
 <body>
@@ -133,6 +220,29 @@
     </div>
     <div id="carta-content">
       <p id="contenedor"></p>
+    </div>
+    <div>
+      <!-- Botón para abrir modal -->
+      <button class="open-btn" id="openModal">ÁBREME</button>
+    
+      <!-- Modal -->
+      <div class="modal-overlay" id="modalOverlay">
+        <div>
+          <button onclick="alert('La quiero mucho')" class="open-btn" style="margin-top: 15px;">
+            Tócame
+        </div>
+        <div class="modal">
+          <button class="close-btn" id="closeModal">&times;</button>
+          <!-- Video embebido (YouTube) -->
+          <iframe 
+            width="560" height="315" 
+            src="https://www.youtube.com/embed/eeJutfPhSWQ?si=LRj_xGsXDBmgrVIg" 
+            title="YouTube video player" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
     </div>
     <div class="carta-footer">
       <p>© 2025 Edward. Todos los derechos reservados.</p>
@@ -171,7 +281,38 @@
           maquinaDeEscribir(contenedor, mensaje, 0);
       });
     });
+
+    const openBtn = document.getElementById("openModal");
+    const closeBtn = document.getElementById("closeModal");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const videoFrame = document.getElementById("videoFrame");
+
+    // Abrir modal
+    openBtn.addEventListener("click", () => {
+      modalOverlay.classList.add("active");
+    });
+
+    // Cerrar modal
+    closeBtn.addEventListener("click", () => {
+      modalOverlay.classList.remove("active");
+      stopVideo();
+    });
+
+    // Cerrar al hacer clic fuera
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove("active");
+        stopVideo();
+      }
+    });
+
+    // Detener el video al cerrar modal
+    function stopVideo() {
+      const src = videoFrame.src;
+      videoFrame.src = src; // Reinicia el iframe
+    }
   </script>
 </body>
 
 </html>
+
