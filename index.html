@@ -203,6 +203,48 @@
       height: auto; /* Ocupa toda la pantalla */
       /*background: #f3f4f6;*/
     }
+
+    .custom-alert {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 9999;
+    }
+    .custom-alert.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .alert-box {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .alert-box h3 {
+      margin: 0 0 15px;
+      font-size: 1.3rem;
+      color: #333;
+    }
+    .alert-box button {
+      padding: 10px 20px;
+      background: #e11d48;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .alert-box button:hover {
+      background: #be123c;
+    }
   </style>
 </head>
 <body>
@@ -232,15 +274,20 @@
     <div>
       <!-- Botón para abrir modal -->
       <div class="container">
-        <button class="open-btn" id="openModal" style="display: none;">Ver Video 🎬</button>
+        <button class="open-btn" id="openModal" style="display: none;">Ábreme</button>
       </div>
 
     
       <!-- Modal -->
       <div class="modal-overlay" id="modalOverlay">
-        <div>
-          <button onclick="alert('La quiero mucho')" class="open-btn" style="margin-top: 15px;">
-            Tócame
+        <button onclick="showAlert('LA QUIERO MUCHO')">Tócame</button>
+        <div><!-- div principal del boton -->
+          <div class="custom-alert" id="customAlert">
+            <div class="alert-box">
+              <h3 id="alertMessage"></h3>
+              <button onclick="closeAlert()">Aceptar</button>
+            </div>
+          </div>
         </div>
         <div class="modal">
           <button class="close-btn" id="closeModal">&times;</button>
@@ -328,6 +375,7 @@
 </body>
 
 </html>
+
 
 
 
