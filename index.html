@@ -232,8 +232,9 @@
     <div>
       <!-- Botón para abrir modal -->
       <div class="container">
-        <button class="open-btn" id="openModal">Ver Video 🎬</button>
+        <button class="open-btn" id="openModal" style="display: none;">Ver Video 🎬</button>
       </div>
+
     
       <!-- Modal -->
       <div class="modal-overlay" id="modalOverlay">
@@ -289,6 +290,8 @@
         // Finalmente la frase final centrada
         contenedor.style.textAlign = 'center';
           maquinaDeEscribir(contenedor, mensaje, 0);
+            // Cuando termina de escribir el mensaje, mostramos el botón
+            document.getElementById("openModal").style.display = "inline-block";
       });
     });
 
@@ -325,6 +328,7 @@
 </body>
 
 </html>
+
 
 
 
