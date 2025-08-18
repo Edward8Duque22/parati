@@ -371,10 +371,20 @@
       const src = videoFrame.src;
       videoFrame.src = src; // Reinicia el iframe
     }
+
+    function showAlert(mensaje) {
+      document.getElementById("alertMessage").innerText = mensaje;
+      document.getElementById("customAlert").classList.add("active");
+    }
+
+    function closeAlert() {
+      document.getElementById("customAlert").classList.remove("active");
+    }
   </script>
 </body>
 
 </html>
+
 
 
 
