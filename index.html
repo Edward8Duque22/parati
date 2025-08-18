@@ -195,6 +195,14 @@
     .open-btn:hover {
       background: #be123c;
     }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; /* Ocupa toda la pantalla */
+      background: #f3f4f6;
+    }
   </style>
 </head>
 <body>
@@ -223,7 +231,9 @@
     </div>
     <div>
       <!-- Botón para abrir modal -->
-      <button class="open-btn" id="openModal">ÁBREME</button>
+      <div class="container">
+        <button class="open-btn" id="openModal">Ver Video 🎬</button>
+      </div>
     
       <!-- Modal -->
       <div class="modal-overlay" id="modalOverlay">
@@ -315,4 +325,5 @@
 </body>
 
 </html>
+
 
